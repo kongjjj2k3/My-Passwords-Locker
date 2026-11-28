@@ -7,7 +7,7 @@
 <br><br>
 [![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://)
 ![GitHub repo size](https://img.shields.io/github/repo-size/kongjjj2k3/My-Passwords-Locker?&style=for-the-badge)
-[![License](https://img.shields.io/badge/License-MIT-orange?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-orange?style=for-the-badge)](LICENSE.txt)
 [![Last Commit](https://img.shields.io/github/last-commit/kongjjj2k3/My-Passwords-Locker?style=for-the-badge)](https://github.com/kongjjj2k3/My-Passwords-Locker/commits)
 <br>
 ![GitHub language count](https://img.shields.io/github/languages/count/kongjjj2k3/My-Passwords-Locker?&style=for-the-badge)
