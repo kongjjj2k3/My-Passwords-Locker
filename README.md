@@ -1,5 +1,5 @@
 ﻿<div align="center">
-<img src="pics/Logo.jpg" width="150" height="150" alt="My Passwords Locker">
+<img src="pics/logo.jpg" width="150" height="150" alt="My Passwords Locker">
 
 <h1>My Passwords Locker</h1>
 
