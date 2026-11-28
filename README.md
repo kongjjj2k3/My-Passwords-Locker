@@ -76,4 +76,4 @@
 
 ## 📄 開源授權 (License)
 
-本專案採用 [MIT License](LICENSE) 授權釋出。歡迎自由 Fork、學習與貢獻！
+本專案採用 [MIT License](LICENSE.txt) 授權釋出。歡迎自由 Fork、學習與貢獻！
