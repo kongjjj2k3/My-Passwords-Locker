@@ -3,7 +3,7 @@
 
 <h1>My Passwords Locker</h1>
 
-*An Android Transparent Youtube/Twitch/Kick Chat viewer app for IRL streaming.*
+*一個中文離線密碼儲存程式。*
 <br><br>
 [![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://)
 ![GitHub repo size](https://img.shields.io/github/repo-size/kongjjj2k3/My-Passwords-Locker?&style=for-the-badge)
@@ -21,6 +21,6 @@
 
 ## 功能
 
-- ✔️ Twitch、Youtube、Kick 聊天室顯示。
-- ✔️ Text-to-Speech 聊天訊息朗讀，聊天中的超連結可按下彈出瀏覽器開啟。
-- ✔️ 3種語言選擇，繁體中文、英文、日文。
+- ✔️ 
+- ✔️ 
+- ✔️ 
