@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.kongjjj.mypasswordslocker.ui.login.LoginFragment"
+        android:label="My Passwords Locker"
+        tools:layout="@layout/fragment_login">
+
+        <action
+            android:id="@+id/action_loginFragment_to_vaultFragment"
+            app:destination="@id/vaultFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/vaultFragment"
+        android:name="com.kongjjj.mypasswordslocker.ui.vault.VaultFragment"
+        android:label="@string/app_name"
+        tools:layout="@layout/fragment_vault">
+
+        <action
+            android:id="@+id/action_vaultFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/vaultFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+</navigation>
