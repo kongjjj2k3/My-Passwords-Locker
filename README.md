@@ -64,46 +64,6 @@
 
 ---
 
-## 🚀 專案目錄結構 (Project Architecture)
-
-```
-app/src/main/java/com/kongjjj/mypasswordslocker/
-├── security/
-│   ├── BcryptHasher.kt          # BCrypt 主密碼加鹽雜湊與比對
-│   ├── KeystoreManager.kt       # KeyStore AES-256-GCM 硬體加解密
-│   └── SecurityManager.kt        # 登入狀態與生物認證開關管理
-├── data/
-│   ├── PasswordEntity.kt        # Room 密碼實體 (AES 加密欄位)
-│   ├── CategoryEntity.kt        # Room 自訂分類實體
-│   ├── PasswordDao.kt           # 密碼存取 DAO
-│   ├── CategoryDao.kt           # 分類存取 DAO
-│   ├── AppDatabase.kt           # Room Database (v3)
-│   ├── PasswordRepository.kt    # 自動加解密數據倉庫
-│   ├── CategoryRepository.kt    # 分類數據倉庫
-│   └── BackupManager.kt         # JSON 加密備份匯出/匯入管理
-├── model/
-│   ├── VaultItem.kt             # 解密後 UI 明文模型
-│   ├── Category.kt              # 分類模型與圖示/顏色對應
-│   └── PasswordStrength.kt      # 密碼強度模型
-├── utils/
-│   ├── PasswordGenerator.kt     # 隨機強密碼生成與強度演算法
-│   └── ClipboardHelper.kt       # 複製至剪貼簿與 Toast 提示
-└── ui/
-    ├── login/LoginFragment.kt   # BCrypt / 指紋解鎖登入頁面
-    ├── vault/
-    │   ├── VaultFragment.kt     # 主畫面 (搜尋/Chips/排序/選單)
-    │   └── VaultAdapter.kt      # 緊湊卡片列表 Adapter
-    ├── dialog/
-    │   ├── AddEditEntryDialogFragment.kt     # 新增/編輯密碼對話框 (含卡片選色)
-    │   ├── AddEditCategoryDialogFragment.kt  # 新增/編輯分類對話框
-    │   ├── ManageCategoriesDialogFragment.kt # 分類管理對話框
-    │   ├── PasswordGeneratorDialogFragment.kt# 強密碼產生器對話框
-    │   ├── ChangeMasterPasswordDialogFragment.kt# 修改主密碼對話框
-    │   └── SettingsDialogFragment.kt         # 設置對話框 (安全/生物解鎖/備份)
-    └── viewmodel/VaultViewModel.kt  # 全局 UI 狀態與 Flow 數據流
-```
-
----
 
 ## 📥 安裝與使用
 
