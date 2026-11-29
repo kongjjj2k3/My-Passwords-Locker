@@ -33,6 +33,14 @@
                 android:layout_gravity="center"
                 android:src="@drawable/ic_category_social"
                 android:contentDescription="Category" />
+
+            <TextView
+                android:id="@+id/tvCategoryEmoji"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:textSize="18sp"
+                android:visibility="gone" />
         </FrameLayout>
 
         <!-- Main Details Column -->
@@ -59,7 +67,7 @@
                     android:text="Google Account"
                     android:textSize="14sp"
                     android:textStyle="bold"
-                    android:textColor="?android:attr/textColorPrimary"
+                    android:textColor="#111111"
                     android:maxLines="1"
                     android:ellipsize="end" />
 
@@ -69,7 +77,7 @@
                     android:layout_height="wrap_content"
                     android:text="社交"
                     android:textSize="10sp"
-                    android:textColor="#2196F3"
+                    android:textColor="#1565C0"
                     android:paddingHorizontal="5dp"
                     android:paddingVertical="1dp"
                     android:background="@drawable/bg_category_badge" />
@@ -83,7 +91,7 @@
                 android:layout_marginTop="1dp"
                 android:text="user@gmail.com"
                 android:textSize="12sp"
-                android:textColor="?android:attr/textColorSecondary"
+                android:textColor="#424242"
                 android:maxLines="1"
                 android:ellipsize="end" />
 
@@ -96,7 +104,7 @@
                 android:text="••••••••"
                 android:textSize="13sp"
                 android:fontFamily="monospace"
-                android:textColor="?android:attr/textColorPrimary"
+                android:textColor="#111111"
                 android:maxLines="1"
                 android:ellipsize="end" />
 
@@ -115,7 +123,7 @@
                 android:layout_height="28dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:src="@drawable/ic_copy_user"
-                app:tint="?android:attr/textColorSecondary"
+                app:tint="#555555"
                 android:contentDescription="複製帳號" />
 
             <ImageButton
@@ -125,7 +133,7 @@
                 android:layout_marginStart="2dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:src="@drawable/ic_visibility"
-                app:tint="?android:attr/textColorSecondary"
+                app:tint="#555555"
                 android:contentDescription="顯示/隱藏密碼" />
 
             <ImageButton
@@ -135,7 +143,7 @@
                 android:layout_marginStart="2dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:src="@drawable/ic_copy_password"
-                app:tint="?attr/colorPrimary"
+                app:tint="#1565C0"
                 android:contentDescription="複製密碼" />
 
             <ImageButton

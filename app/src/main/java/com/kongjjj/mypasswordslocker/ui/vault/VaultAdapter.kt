@@ -48,15 +48,20 @@ class VaultAdapter(
             }
 
             val catItem = categoryMap[item.categoryName.lowercase()]
+            val emojiText = catItem?.emojiText ?: "📁"
 
-            val iconRes = catItem?.iconRes ?: CategoryItem.getIconDrawableByName("ic_category_other")
-            binding.ivCategoryIcon.setImageResource(iconRes)
+            binding.ivCategoryIcon.visibility = View.GONE
+            binding.tvCategoryEmoji.visibility = View.VISIBLE
+            binding.tvCategoryEmoji.text = emojiText
 
             catItem?.let { cat ->
                 try {
                     val circleDrawable = GradientDrawable().apply {
                         shape = GradientDrawable.OVAL
                         setColor(cat.colorHex.toColorInt())
+                        if (cat.colorHex.equals("#FFFFFF", ignoreCase = true)) {
+                            setStroke(2, 0xFFCCCCCC.toInt())
+                        }
                     }
                     binding.layoutCategoryIcon.background = circleDrawable
                 } catch (_: Exception) {

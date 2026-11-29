@@ -164,10 +164,10 @@ class VaultFragment : Fragment() {
                         binding.chipGroupCategories.removeAllViews()
                         categories.forEach { category ->
                             val chip = Chip(requireContext()).apply {
-                                text = "${category.name} (${category.itemCount})"
+                                text = "${category.emojiText} ${category.name} (${category.itemCount})"
                                 isCheckable = true
                                 isChecked = category.name.equals(viewModel.selectedCategoryName.value, ignoreCase = true)
-                                setChipIconResource(category.iconRes)
+                                chipIcon = null
                                 setOnClickListener {
                                     viewModel.setCategoryFilter(category.name)
                                 }

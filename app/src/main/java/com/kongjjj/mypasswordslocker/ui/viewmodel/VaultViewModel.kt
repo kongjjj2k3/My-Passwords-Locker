@@ -56,7 +56,7 @@ class VaultViewModel(application: Application) : AndroidViewModel(application) {
     init {
         val db = AppDatabase.getDatabase(application)
         passwordRepository = PasswordRepository(db.passwordDao())
-        categoryRepository = CategoryRepository(db.categoryDao())
+        categoryRepository = CategoryRepository(application, db.categoryDao())
 
         viewModelScope.launch {
             categoryRepository.ensureDefaultCategories()
@@ -194,6 +194,12 @@ class VaultViewModel(application: Application) : AndroidViewModel(application) {
     fun saveCategory(categoryItem: CategoryItem) {
         viewModelScope.launch {
             categoryRepository.saveCategory(categoryItem)
+        }
+    }
+
+    fun saveCategoryOrders(categories: List<CategoryItem>) {
+        viewModelScope.launch {
+            categoryRepository.saveCategoryOrders(categories)
         }
     }
 

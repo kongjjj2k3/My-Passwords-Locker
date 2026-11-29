@@ -2,7 +2,6 @@ package com.kongjjj.mypasswordslocker.data
 
 import android.content.Context
 import android.util.Base64
-import com.kongjjj.mypasswordslocker.model.CategoryItem
 import com.kongjjj.mypasswordslocker.model.VaultItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -22,8 +21,10 @@ import javax.crypto.spec.SecretKeySpec
 class BackupManager(private val context: Context) {
 
     private val db = AppDatabase.getDatabase(context)
-    private val passwordRepository = PasswordRepository(db.passwordDao())
-    private val categoryRepository = CategoryRepository(db.categoryDao())
+    private val passwordDao = db.passwordDao()
+    private val categoryDao = db.categoryDao()
+    private val passwordRepository = PasswordRepository(passwordDao)
+    private val categoryRepository = CategoryRepository(context, categoryDao)
 
     data class ImportResult(
         val success: Boolean,
@@ -141,6 +142,7 @@ class BackupManager(private val context: Context) {
 
     /**
      * Imports encrypted vault database from SAF Uri stream and re-encrypts entries with local KeyStore key.
+     * Automatically merges categories by name into existing categories without creating duplicates.
      */
     suspend fun importBackup(inputStream: InputStream, backupPassword: String): ImportResult = withContext(Dispatchers.IO) {
         var importedCatCount = 0
@@ -162,45 +164,88 @@ class BackupManager(private val context: Context) {
                 } else {
                     jsonString
                 }
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 return@withContext ImportResult(false, 0, 0, "解密密碼錯誤或檔案已損毀！")
             }
 
             val decryptedJson = JSONObject(decryptedJsonString)
 
-            // Import Categories
+            // 1. Build a mutable map of existing categories by lowercased name for fast merging
+            val existingCategoryMap = categoryDao.getAllCategories().first()
+                .associateBy { it.name.trim().lowercase() }
+                .toMutableMap()
+
+            // 2. Import & Merge Categories
             if (decryptedJson.has("categories")) {
                 val categoriesArr = decryptedJson.getJSONArray("categories")
-                val existingCats = categoryRepository.getAllCategories().first().map { it.name.lowercase() }.toSet()
 
                 for (i in 0 until categoriesArr.length()) {
                     val catObj = categoriesArr.getJSONObject(i)
-                    val catName = catObj.getString("name")
+                    val catName = catObj.getString("name").trim()
+                    if (catName.isBlank()) continue
 
-                    if (!existingCats.contains(catName.lowercase())) {
-                        val newCat = CategoryItem(
+                    val key = catName.lowercase()
+                    val iconName = catObj.optString("iconName", "emoji:📁")
+                    val colorHex = catObj.optString("colorHex", "#78909C")
+                    val isSystem = catObj.optBoolean("isSystem", false)
+
+                    if (existingCategoryMap.containsKey(key)) {
+                        // MERGE: Category ALREADY exists in app database -> update icon/color if needed, do NOT duplicate
+                        val existingEntity = existingCategoryMap[key]!!
+                        if (!existingEntity.iconName.startsWith("emoji:") && iconName.startsWith("emoji:")) {
+                            val updated = existingEntity.copy(iconName = iconName, colorHex = colorHex)
+                            categoryDao.updateCategory(updated)
+                            existingCategoryMap[key] = updated
+                        }
+                    } else {
+                        // NEW Category -> insert into DB and record in existingCategoryMap
+                        val newEntity = CategoryEntity(
+                            id = 0L,
                             name = catName,
-                            iconName = catObj.optString("iconName", "ic_category_other"),
-                            colorHex = catObj.optString("colorHex", "#78909C"),
-                            isSystem = catObj.optBoolean("isSystem", false)
+                            iconName = iconName,
+                            colorHex = colorHex,
+                            isSystem = isSystem
                         )
-                        categoryRepository.saveCategory(newCat)
+                        val insertedId = categoryDao.insertCategory(newEntity)
+                        val savedEntity = newEntity.copy(id = insertedId)
+                        existingCategoryMap[key] = savedEntity
                         importedCatCount++
                     }
                 }
             }
 
-            // Import Password Entries (re-encrypt using Device B's Keystore Key)
+            // 3. Import Password Entries
             if (decryptedJson.has("entries")) {
                 val entriesArr = decryptedJson.getJSONArray("entries")
 
                 for (i in 0 until entriesArr.length()) {
                     val entryObj = entriesArr.getJSONObject(i)
+                    val rawCategoryName = entryObj.optString("categoryName", "其他").trim()
+                    val key = rawCategoryName.lowercase()
+
+                    // Ensure entry maps to an existing category name
+                    val finalCategoryName = if (existingCategoryMap.containsKey(key)) {
+                        existingCategoryMap[key]!!.name
+                    } else {
+                        // If category doesn't exist yet, auto-create it
+                        val newEntity = CategoryEntity(
+                            id = 0L,
+                            name = rawCategoryName,
+                            iconName = "emoji:📁",
+                            colorHex = "#78909C",
+                            isSystem = false
+                        )
+                        val insertedId = categoryDao.insertCategory(newEntity)
+                        val savedEntity = newEntity.copy(id = insertedId)
+                        existingCategoryMap[key] = savedEntity
+                        importedCatCount++
+                        rawCategoryName
+                    }
 
                     val vaultItem = VaultItem(
-                        id = 0L, // New entry on Device B
-                        title = entryObj.getString("title"),
-                        categoryName = entryObj.optString("categoryName", "其他"),
+                        id = 0L, // New entry on this device
+                        title = entryObj.getString("title").trim(),
+                        categoryName = finalCategoryName,
                         username = entryObj.optString("username", entryObj.optString("encryptedUsername", "")),
                         password = entryObj.optString("password", entryObj.optString("encryptedPassword", "")),
                         website = entryObj.optString("website", entryObj.optString("encryptedWebsite", "")),

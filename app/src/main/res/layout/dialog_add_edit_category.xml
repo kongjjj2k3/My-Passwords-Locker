@@ -8,7 +8,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="20dp">
 
         <TextView
             android:id="@+id/tvCategoryDialogTitle"
@@ -25,7 +25,7 @@
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             android:hint="分類名稱 (例: 私人, 遊戲, 信用卡)">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -35,12 +35,12 @@
                 android:inputType="textCapWords" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Icon Picker -->
+        <!-- Emoji Picker -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="選擇分類圖示"
+            android:layout_marginTop="14dp"
+            android:text="選擇 Emoji 分類圖示"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="?android:attr/textColorPrimary" />
@@ -48,23 +48,38 @@
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
             android:scrollbars="none">
 
             <com.google.android.material.chip.ChipGroup
-                android:id="@+id/chipGroupIcons"
+                android:id="@+id/chipGroupEmojis"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:singleSelection="true"
-                app:selectionRequired="true" />
+                app:singleSelection="true" />
         </HorizontalScrollView>
+
+        <!-- Custom Emoji Input -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilCustomEmoji"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:hint="或自行輸入/貼上表情符號 (例: 🍔, 🏠, 🚀)">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etCustomEmoji"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Color Picker -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="選擇代表顏色"
+            android:layout_marginTop="14dp"
+            android:text="選擇代表顏色 (包含黑、白、黃)"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="?android:attr/textColorPrimary" />
@@ -72,7 +87,7 @@
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
             android:scrollbars="none">
 
             <com.google.android.material.chip.ChipGroup
@@ -87,7 +102,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="20dp"
             android:orientation="horizontal"
             android:gravity="end">
 

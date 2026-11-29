@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginVertical="4dp"
+    android:layout_marginVertical="3dp"
     app:cardCornerRadius="12dp"
     app:cardElevation="1dp"
     app:strokeWidth="1dp"
@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="12dp"
+        android:padding="10dp"
         android:gravity="center_vertical">
 
         <FrameLayout
@@ -29,6 +29,14 @@
                 android:layout_gravity="center"
                 android:src="@drawable/ic_category_other"
                 android:contentDescription="Category Icon" />
+
+            <TextView
+                android:id="@+id/tvCategoryEmoji"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:textSize="20sp"
+                android:visibility="gone" />
         </FrameLayout>
 
         <LinearLayout
@@ -58,8 +66,8 @@
 
         <ImageButton
             android:id="@+id/btnEditCategoryItem"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_edit"
             app:tint="?android:attr/textColorSecondary"
@@ -67,13 +75,23 @@
 
         <ImageButton
             android:id="@+id/btnDeleteCategoryItem"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:layout_marginStart="4dp"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="2dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/ic_delete"
             app:tint="#E53935"
             android:contentDescription="刪除分類" />
+
+        <ImageView
+            android:id="@+id/btnDragHandle"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="4dp"
+            android:padding="4dp"
+            android:src="@drawable/ic_drag_handle"
+            app:tint="#9E9E9E"
+            android:contentDescription="拖曳排序" />
 
     </LinearLayout>
 

@@ -9,7 +9,6 @@ import android.widget.Toast
 import androidx.core.graphics.toColorInt
 import androidx.fragment.app.DialogFragment
 import com.google.android.material.chip.Chip
-import com.kongjjj.mypasswordslocker.R
 import com.kongjjj.mypasswordslocker.databinding.DialogAddEditCategoryBinding
 import com.kongjjj.mypasswordslocker.model.CategoryItem
 
@@ -64,16 +63,14 @@ class AddEditCategoryDialogFragment : DialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        setupIconPicker()
+        setupEmojiPicker()
         setupColorPicker()
 
         existingCategory?.let { item ->
-            binding.tvCategoryDialogTitle.text = "編輯自訂分類"
+            binding.tvCategoryDialogTitle.text = "編輯分類"
             binding.etCategoryName.setText(item.name)
-
-            if (!item.isSystem) {
-                binding.btnDeleteCategory.visibility = View.VISIBLE
-            }
+            binding.etCustomEmoji.setText(item.emojiText)
+            binding.btnDeleteCategory.visibility = View.VISIBLE
         }
 
         binding.btnSaveCategory.setOnClickListener {
@@ -83,15 +80,14 @@ class AddEditCategoryDialogFragment : DialogFragment() {
                 return@setOnClickListener
             }
 
-            val selectedIconIndex = binding.chipGroupIcons.checkedChipId
-            val selectedColorIndex = binding.chipGroupColors.checkedChipId
-
-            val iconName = if (selectedIconIndex in CategoryItem.AVAILABLE_ICONS.indices) {
-                CategoryItem.AVAILABLE_ICONS[selectedIconIndex]
+            val customEmoji = binding.etCustomEmoji.text?.toString()?.trim() ?: ""
+            val iconName = if (customEmoji.isNotBlank()) {
+                "emoji:$customEmoji"
             } else {
-                existingCategory?.iconName ?: "ic_category_other"
+                existingCategory?.iconName ?: "emoji:📁"
             }
 
+            val selectedColorIndex = binding.chipGroupColors.checkedChipId
             val colorHex = if (selectedColorIndex in CategoryItem.AVAILABLE_COLORS.indices) {
                 CategoryItem.AVAILABLE_COLORS[selectedColorIndex]
             } else {
@@ -114,25 +110,25 @@ class AddEditCategoryDialogFragment : DialogFragment() {
 
         binding.btnDeleteCategory.setOnClickListener {
             existingCategory?.let { item ->
-                if (!item.isSystem) {
-                    onDeleteListener?.invoke(item.id)
-                    Toast.makeText(requireContext(), "已刪除自訂分類", Toast.LENGTH_SHORT).show()
-                    dismiss()
-                }
+                onDeleteListener?.invoke(item.id)
+                Toast.makeText(requireContext(), "已刪除分類", Toast.LENGTH_SHORT).show()
+                dismiss()
             }
         }
     }
 
-    private fun setupIconPicker() {
-        binding.chipGroupIcons.removeAllViews()
-        CategoryItem.AVAILABLE_ICONS.forEachIndexed { index, iconName ->
+    private fun setupEmojiPicker() {
+        binding.chipGroupEmojis.removeAllViews()
+        CategoryItem.DEFAULT_EMOJIS.forEach { emoji ->
             val chip = Chip(requireContext()).apply {
-                id = index
+                text = emoji
                 isCheckable = true
-                setChipIconResource(CategoryItem.getIconDrawableByName(iconName))
-                isChecked = (existingCategory?.iconName == iconName) || (existingCategory == null && index == 0)
+                isChecked = (existingCategory?.emojiText == emoji)
+                setOnClickListener {
+                    binding.etCustomEmoji.setText(emoji)
+                }
             }
-            binding.chipGroupIcons.addView(chip)
+            binding.chipGroupEmojis.addView(chip)
         }
     }
 
@@ -147,10 +143,13 @@ class AddEditCategoryDialogFragment : DialogFragment() {
                 val drawable = GradientDrawable().apply {
                     shape = GradientDrawable.OVAL
                     setColor(colorHex.toColorInt())
+                    if (colorHex.equals("#FFFFFF", ignoreCase = true)) {
+                        setStroke(2, 0xFFCCCCCC.toInt())
+                    }
                 }
                 chipIcon = drawable
                 isChipIconVisible = true
-                isChecked = (existingCategory?.colorHex == colorHex) || (existingCategory == null && index == 0)
+                isChecked = (existingCategory?.colorHex.equals(colorHex, ignoreCase = true)) || (existingCategory == null && index == 0)
             }
             binding.chipGroupColors.addView(chip)
         }

@@ -9,7 +9,9 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.kongjjj.mypasswordslocker.databinding.DialogManageCategoriesBinding
 import com.kongjjj.mypasswordslocker.ui.viewmodel.VaultViewModel
@@ -22,6 +24,7 @@ class ManageCategoriesDialogFragment : DialogFragment() {
 
     private val viewModel: VaultViewModel by activityViewModels()
     private lateinit var adapter: CategoryManageAdapter
+    private lateinit var itemTouchHelper: ItemTouchHelper
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -35,9 +38,11 @@ class ManageCategoriesDialogFragment : DialogFragment() {
     override fun onStart() {
         super.onStart()
         dialog?.window?.apply {
+            val displayMetrics = resources.displayMetrics
+            val height = (displayMetrics.heightPixels * 0.82).toInt()
             setLayout(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
+                height
             )
         }
     }
@@ -65,11 +70,50 @@ class ManageCategoriesDialogFragment : DialogFragment() {
                         viewModel.deleteCategory(category.id)
                     }
                     .show()
+            },
+            onStartDrag = { viewHolder ->
+                itemTouchHelper.startDrag(viewHolder)
             }
         )
 
         binding.rvManageCategories.layoutManager = LinearLayoutManager(requireContext())
         binding.rvManageCategories.adapter = adapter
+
+        // Setup ItemTouchHelper for Drag and Drop Reordering
+        itemTouchHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(
+            ItemTouchHelper.UP or ItemTouchHelper.DOWN,
+            0
+        ) {
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+            ): Boolean {
+                val fromPos = viewHolder.bindingAdapterPosition
+                val toPos = target.bindingAdapterPosition
+                if (fromPos != RecyclerView.NO_POSITION && toPos != RecyclerView.NO_POSITION) {
+                    adapter.moveItem(fromPos, toPos)
+                    return true
+                }
+                return false
+            }
+
+            override fun clearView(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder
+            ) {
+                super.clearView(recyclerView, viewHolder)
+                // Save final custom order to Room DB ONLY when finger is released!
+                val finalOrderList = adapter.getFinalOrderedList()
+                if (finalOrderList.isNotEmpty()) {
+                    viewModel.saveCategoryOrders(finalOrderList)
+                }
+            }
+
+            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {}
+        })
+
+        itemTouchHelper.attachToRecyclerView(binding.rvManageCategories)
 
         binding.btnAddCategory.setOnClickListener {
             val dialog = AddEditCategoryDialogFragment.newInstance(null)
