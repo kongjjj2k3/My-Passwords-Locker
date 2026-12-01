@@ -76,4 +76,4 @@
 
 ---
 ## 📄 Open Source License (License)
-This project is released under the MIT License. You are welcome to freely fork, learn from, and contribute to it!
+This project is released under the  [MIT License](LICENSE.txt) . You are welcome to freely fork, learn from, and contribute to it!
