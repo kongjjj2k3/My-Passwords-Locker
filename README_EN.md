@@ -3,7 +3,7 @@
 
 <h1>My Passwords Locker</h1>
 
-*An extremely secure, clean, and beautiful fully offline Chinese-language password vault app for Android.*
+*An extremely secure, clean, and beautiful fully offline password vault app for Android.*
 <br><br>
 [![Android](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://)
 ![GitHub repo size](https://img.shields.io/github/repo-size/kongjjj2k3/My-Passwords-Locker?&style=for-the-badge)
