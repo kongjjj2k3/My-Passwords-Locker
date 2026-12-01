@@ -75,3 +75,5 @@
 4. **Log in**: After unlocking, tap `+ Add Password` in the bottom-right corner to start adding your personal account records!
 
 ---
+📄 Open Source License (License)
+This project is released under the MIT License. You are welcome to freely fork, learn from, and contribute to it!
