@@ -30,26 +30,23 @@ class AddEditEntryDialogFragment : DialogFragment() {
     var onDeleteListener: ((Long) -> Unit)? = null
 
     companion object {
-        private const val ARG_ITEM = "arg_vault_item"
+        private const val ARG_VAULT_ITEM = "arg_vault_item"
 
-        private val CARD_COLORS = listOf(
-            "#FFFFFF", // 預設白
-            "#E3F2FD", // 淡藍
-            "#E8F5E9", // 淡綠
-            "#FFF3E0", // 淡橘
-            "#F3E5F5", // 淡紫
-            "#FFEBEE", // 淡紅
-            "#E0F7FA", // 淡青
-            "#FFFDE7", // 淡黃
-            "#EFEBE9", // 淡棕
-            "#ECEFF1"  // 淺灰
+        val CARD_COLORS = listOf(
+            "#FFFFFF", // 白色預設
+            "#FFF9C4", // 淺黃
+            "#E1F5FE", // 淺藍
+            "#E8F5E9", // 淺綠
+            "#F3E5F5", // 淺紫
+            "#FFE0B2", // 淺橘
+            "#FFEBEE"  // 淺粉紅
         )
 
-        fun newInstance(item: VaultItem? = null): AddEditEntryDialogFragment {
+        fun newInstance(vaultItem: VaultItem? = null): AddEditEntryDialogFragment {
             val fragment = AddEditEntryDialogFragment()
-            if (item != null) {
+            if (vaultItem != null) {
                 val args = Bundle()
-                args.putSerializable(ARG_ITEM, item)
+                args.putSerializable(ARG_VAULT_ITEM, vaultItem)
                 fragment.arguments = args
             }
             return fragment
@@ -59,7 +56,7 @@ class AddEditEntryDialogFragment : DialogFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         @Suppress("DEPRECATION")
-        existingItem = arguments?.getSerializable(ARG_ITEM) as? VaultItem
+        existingItem = arguments?.getSerializable(ARG_VAULT_ITEM) as? VaultItem
     }
 
     override fun onCreateView(
@@ -88,26 +85,26 @@ class AddEditEntryDialogFragment : DialogFragment() {
 
         // Setup Category Spinner with dynamic category names from ViewModel
         val availableCategories = viewModel.categories.value.filter { it.id != -1L }
-        val categoryNames = availableCategories.map { it.name }
+        val categoryDisplayNames = availableCategories.map { it.getLocalizedName(requireContext()) }
 
         val adapter = ArrayAdapter(
             requireContext(),
             R.layout.item_spinner_category,
-            categoryNames
+            categoryDisplayNames
         )
         adapter.setDropDownViewResource(R.layout.item_spinner_dropdown)
         binding.spinnerCategory.adapter = adapter
 
         // Populate fields if editing
         existingItem?.let { item ->
-            binding.tvDialogTitle.text = "編輯密碼記錄"
+            binding.tvDialogTitle.text = getString(R.string.edit_password)
             binding.etTitle.setText(item.title)
             binding.etUsername.setText(item.username)
             binding.etPassword.setText(item.password)
             binding.etWebsite.setText(item.website)
             binding.etNotes.setText(item.notes)
 
-            val categoryIndex = categoryNames.indexOfFirst { it.equals(item.categoryName, ignoreCase = true) }
+            val categoryIndex = availableCategories.indexOfFirst { it.name.equals(item.categoryName, ignoreCase = true) }
             if (categoryIndex >= 0) {
                 binding.spinnerCategory.setSelection(categoryIndex)
             }
@@ -118,7 +115,7 @@ class AddEditEntryDialogFragment : DialogFragment() {
         binding.btnGeneratePassword.setOnClickListener {
             val generated = PasswordGenerator.generate(16)
             binding.etPassword.setText(generated)
-            Toast.makeText(requireContext(), "已產生 16 位強密碼", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), getString(R.string.generated_16_pass), Toast.LENGTH_SHORT).show()
         }
 
         binding.btnSave.setOnClickListener {
@@ -128,8 +125,8 @@ class AddEditEntryDialogFragment : DialogFragment() {
             val website = binding.etWebsite.text.toString().trim()
             val notes = binding.etNotes.text.toString().trim()
 
-            val selectedCategoryName = if (categoryNames.isNotEmpty() && binding.spinnerCategory.selectedItemPosition in categoryNames.indices) {
-                categoryNames[binding.spinnerCategory.selectedItemPosition]
+            val selectedCategoryName = if (availableCategories.isNotEmpty() && binding.spinnerCategory.selectedItemPosition in availableCategories.indices) {
+                availableCategories[binding.spinnerCategory.selectedItemPosition].name
             } else {
                 "其他"
             }
@@ -142,7 +139,7 @@ class AddEditEntryDialogFragment : DialogFragment() {
             }
 
             if (title.isBlank()) {
-                binding.tilTitle.error = "請輸入名稱或服務名稱"
+                binding.tilTitle.error = getString(R.string.title_or_service)
                 return@setOnClickListener
             }
 
@@ -168,10 +165,10 @@ class AddEditEntryDialogFragment : DialogFragment() {
         binding.btnDelete.setOnClickListener {
             existingItem?.let { item ->
                 MaterialAlertDialogBuilder(requireContext())
-                    .setTitle("刪除確認")
-                    .setMessage("確定要刪除「${item.title}」嗎？此操作無法復原。")
-                    .setNegativeButton("取消", null)
-                    .setPositiveButton("確定刪除") { _, _ ->
+                    .setTitle(R.string.delete_confirm_title)
+                    .setMessage(getString(R.string.delete_confirm_msg, item.title))
+                    .setNegativeButton(R.string.cancel, null)
+                    .setPositiveButton(R.string.delete) { _, _ ->
                         onDeleteListener?.invoke(item.id)
                         dismiss()
                     }

@@ -1,5 +1,7 @@
 package com.kongjjj.mypasswordslocker.model
 
+import android.content.Context
+import com.kongjjj.mypasswordslocker.R
 import java.io.Serializable
 
 data class CategoryItem(
@@ -32,6 +34,22 @@ data class CategoryItem(
             }
         }
 
+    fun getLocalizedName(context: Context): String {
+        return when (name.trim().lowercase()) {
+            "全部", "all" -> context.getString(R.string.cat_all)
+            "社交", "social" -> context.getString(R.string.cat_social)
+            "金融", "banking" -> context.getString(R.string.cat_banking)
+            "工作", "work" -> context.getString(R.string.cat_work)
+            "郵件", "email" -> context.getString(R.string.cat_email)
+            "購物", "shopping" -> context.getString(R.string.cat_shopping)
+            "娛樂", "entertainment" -> context.getString(R.string.cat_entertainment)
+            "wi-fi", "wifi" -> context.getString(R.string.cat_wifi)
+            "筆記", "notes" -> context.getString(R.string.cat_notes)
+            "其他", "other" -> context.getString(R.string.cat_other)
+            else -> name
+        }
+    }
+
     companion object {
         val ALL = CategoryItem(
             id = -1L,
@@ -41,6 +59,22 @@ data class CategoryItem(
             isSystem = true,
             sortOrder = -1
         )
+
+        fun getLocalizedDefaultCategoryName(context: Context, rawName: String): String {
+            return when (rawName.trim().lowercase()) {
+                "全部", "all" -> context.getString(R.string.cat_all)
+                "社交", "social" -> context.getString(R.string.cat_social)
+                "金融", "banking" -> context.getString(R.string.cat_banking)
+                "工作", "work" -> context.getString(R.string.cat_work)
+                "郵件", "email" -> context.getString(R.string.cat_email)
+                "購物", "shopping" -> context.getString(R.string.cat_shopping)
+                "娛樂", "entertainment" -> context.getString(R.string.cat_entertainment)
+                "wi-fi", "wifi" -> context.getString(R.string.cat_wifi)
+                "筆記", "notes" -> context.getString(R.string.cat_notes)
+                "其他", "other" -> context.getString(R.string.cat_other)
+                else -> rawName
+            }
+        }
 
         val DEFAULT_EMOJIS = listOf(
             "🔑", "💬", "💳", "💼", "📧", "🛒", "🎮", "📶", "📝", "📁",

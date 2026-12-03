@@ -1,0 +1,144 @@
+<resources>
+    <string name="app_name">My Passwords Locker</string>
+    <string name="action_settings">設置</string>
+
+    <string name="master_password">主密碼</string>
+    <string name="login_title">輸入主密碼登入</string>
+    <string name="login_subtitle">BCrypt 驗證 + KeyStore AES-256 加密</string>
+    <string name="login_button">解鎖密碼庫</string>
+
+    <string name="setup_title">設定主密碼 (Master Password)</string>
+    <string name="setup_subtitle">主密碼將使用 BCrypt (12 rounds) 雜湊進行驗證</string>
+    <string name="setup_button">建立加密保管庫</string>
+    <string name="confirm_master_password">再次確認主密碼</string>
+
+    <string name="password_strength">密碼強度</string>
+    <string name="search_hint">搜尋帳號 / 服務…</string>
+    <string name="empty_vault_title">目前尚無密碼記錄</string>
+    <string name="empty_vault_subtitle">點擊右下角按鈕新增一個吧！</string>
+    <string name="add_password">新增密碼</string>
+
+    <string name="settings">設置</string>
+    <string name="general">一般</string>
+    <string name="language">語言 / Language</string>
+    <string name="language_subtitle">切換 App 顯示語言</string>
+
+    <string name="security">安全</string>
+    <string name="biometric_unlock">生物認證解鎖</string>
+    <string name="biometric_subtitle">啟用指紋或面容辨識快速解鎖密碼庫</string>
+    <string name="change_master_password">修改主密碼</string>
+    <string name="change_password_subtitle">變更登入主密碼並重新生成 BCrypt 雜湊</string>
+
+    <string name="manage_categories">分類管理</string>
+    <string name="manage_categories_subtitle">新增、修改或刪除自訂類別</string>
+
+    <string name="backup_and_restore">備份與還原 (匯出 / 匯入)</string>
+    <string name="export_backup">匯出加密資料庫</string>
+    <string name="export_backup_subtitle">將加密密碼庫與分類匯出儲存為 JSON 備份檔</string>
+    <string name="import_backup">匯入加密資料庫</string>
+    <string name="import_backup_subtitle">選擇 JSON 備份檔進行分類與加密記錄還原</string>
+
+    <string name="about">關於與安全防護</string>
+    <string name="lock_now">點擊上鎖密碼庫</string>
+
+    <string name="sort_by">排序方式</string>
+    <string name="sort_title_asc">依標題 (A-Z)</string>
+    <string name="sort_title_desc">依標題 (Z-A)</string>
+    <string name="sort_recent">依最近修改</string>
+
+    <string name="add_category">新增分類</string>
+    <string name="edit_category">編輯分類</string>
+    <string name="category_name">分類名稱</string>
+    <string name="select_emoji">選擇 Emoji 分類圖示</string>
+    <string name="select_color">選擇代表顏色 (包含黑、白、黃)</string>
+    <string name="select_card_color">自訂卡片背景顏色</string>
+
+    <string name="save">儲存</string>
+    <string name="cancel">取消</string>
+    <string name="delete">刪除</string>
+    <string name="done">完成</string>
+    <string name="close">關閉</string>
+
+    <string name="generate_password">強密碼產生器</string>
+    <string name="copy_username">複製帳號</string>
+    <string name="copy_password">複製密碼</string>
+    <string name="toggle_visibility">顯示/隱藏密碼</string>
+    <string name="favorite">最愛</string>
+
+    <!-- Default Category Names -->
+    <string name="cat_all">全部</string>
+    <string name="cat_social">社交</string>
+    <string name="cat_banking">金融</string>
+    <string name="cat_work">工作</string>
+    <string name="cat_email">郵件</string>
+    <string name="cat_shopping">購物</string>
+    <string name="cat_entertainment">娛樂</string>
+    <string name="cat_wifi">Wi-Fi</string>
+    <string name="cat_notes">筆記</string>
+    <string name="cat_other">其他</string>
+
+    <!-- Dialog Titles & Labels -->
+    <string name="edit_password">編輯密碼記錄</string>
+    <string name="title_or_service">名稱 / 服務 (例: Google, Facebook)</string>
+    <string name="select_category">選擇分類</string>
+    <string name="username_email">帳號 / 電子郵件</string>
+    <string name="password">密碼</string>
+    <string name="generate">產生</string>
+    <string name="website_url">網站或網址 (選填)</string>
+    <string name="notes_info">備註 / 額外資訊 (選填)</string>
+    <string name="delete_confirm_title">刪除確認</string>
+    <string name="delete_confirm_msg">確定要刪除「%s」嗎？此操作無法復原。</string>
+
+    <!-- Password Generator -->
+    <string name="generated_16_pass">已產生 16 位強密碼</string>
+    <string name="password_length">密碼長度</string>
+    <string name="inc_uppercase">包含大寫字母 (A-Z)</string>
+    <string name="inc_lowercase">包含小寫字母 (a-z)</string>
+    <string name="inc_digits">包含數字 (0-9)</string>
+    <string name="inc_symbols">包含特殊符號 (!@#$%^&amp;*)</string>
+    <string name="use_this_password">使用此密碼</string>
+
+    <!-- Category Manage -->
+    <string name="drag_to_reorder">拖曳右側按鈕即可自訂分類排序</string>
+    <string name="contains_records_format">分類包含 %d 筆記錄</string>
+
+    <!-- Change Master Password -->
+    <string name="change_master_pass_title">修改主密碼 (Master Password)</string>
+    <string name="change_master_pass_sub">修改主密碼後將重新生成 BCrypt 雜湊</string>
+    <string name="enter_current_pass">輸入當前主密碼</string>
+    <string name="enter_new_pass">輸入新主密碼</string>
+    <string name="confirm_new_pass">再次確認新主密碼</string>
+    <string name="err_enter_current_pass">請輸入當前主密碼</string>
+    <string name="err_new_pass_length">新主密碼長度至少需 4 個字元</string>
+    <string name="err_pass_mismatch">兩次輸入的新主密碼不一致！</string>
+    <string name="err_old_pass_incorrect">當前主密碼驗證失敗！</string>
+    <string name="master_pass_updated">主密碼已成功更新！</string>
+
+    <!-- Toast Messages -->
+    <string name="copied_to_clipboard">%s 已複製到剪貼簿</string>
+    <string name="vault_setup_success">保管庫建立成功！(已執行 BCrypt 雜湊)</string>
+    <string name="bcrypt_login_failed">BCrypt 雜湊比對失敗：主密碼不正確！</string>
+    <string name="biometric_success_unlock">生物認證成功解鎖</string>
+
+    <!-- Backup Export & Import -->
+    <string name="export_backup_title">匯出加密備份</string>
+    <string name="export_backup_prompt">請設定備份檔的加密保護密碼（跨裝置匯入時需輸入）：</string>
+    <string name="export_pass_hint">輸入備份保護密碼 (或直接確定)</string>
+    <string name="confirm_export">確定匯出</string>
+    <string name="export_success">備份資料庫匯出成功！</string>
+    <string name="export_failed">匯出失敗，請重試！</string>
+
+    <string name="import_backup_title">匯入備份還原</string>
+    <string name="import_backup_prompt">請輸入匯出備份時設定的加密解密密碼：</string>
+    <string name="import_pass_hint">輸入備份保護密碼</string>
+    <string name="confirm_import">確認還原</string>
+    <string name="import_success_format">成功還原 %1$d 個分類與 %2$d 筆密碼記錄！</string>
+    <string name="import_err_invalid_format">無效的備份檔案格式！</string>
+    <string name="import_err_decrypt_failed">解密密碼錯誤或檔案已損毀！</string>
+    <string name="import_failed_format">匯入失敗: %s</string>
+
+    <!-- Biometric Settings -->
+    <string name="biometric_not_supported">裝置不支援生物辨識或未註冊指紋/面容</string>
+    <string name="biometric_enabled">已開啟生物認證解鎖</string>
+    <string name="biometric_disabled">已關閉生物認證解鎖</string>
+</resources>

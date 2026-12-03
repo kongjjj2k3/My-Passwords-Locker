@@ -109,9 +109,9 @@ class VaultFragment : Fragment() {
 
         binding.btnSort.setOnClickListener { anchor ->
             val popup = PopupMenu(requireContext(), anchor)
-            popup.menu.add(0, 1, 0, "依標題 (A-Z)")
-            popup.menu.add(0, 2, 1, "依標題 (Z-A)")
-            popup.menu.add(0, 3, 2, "依最近修改")
+            popup.menu.add(0, 1, 0, getString(R.string.sort_title_asc))
+            popup.menu.add(0, 2, 1, getString(R.string.sort_title_desc))
+            popup.menu.add(0, 3, 2, getString(R.string.sort_recent))
             popup.setOnMenuItemClickListener { item ->
                 when (item.itemId) {
                     1 -> viewModel.setSortOption(SortOption.TITLE_ASC)
@@ -123,12 +123,15 @@ class VaultFragment : Fragment() {
             popup.show()
         }
 
+        binding.btnLock.setOnClickListener {
+            viewModel.lockVault()
+            findNavController().navigate(R.id.action_vaultFragment_to_loginFragment)
+        }
+
         binding.btnMoreMenu.setOnClickListener { anchor ->
             val popup = PopupMenu(requireContext(), anchor)
-            popup.menu.add(0, 1, 0, "設置")
-            popup.menu.add(0, 2, 1, "分類管理")
-            popup.menu.add(0, 3, 2, "修改主密碼")
-            popup.menu.add(0, 4, 3, "立即上鎖密碼庫")
+            popup.menu.add(0, 1, 0, getString(R.string.settings))
+            popup.menu.add(0, 2, 1, getString(R.string.manage_categories))
             popup.setOnMenuItemClickListener { item ->
                 when (item.itemId) {
                     1 -> {
@@ -138,14 +141,6 @@ class VaultFragment : Fragment() {
                     2 -> {
                         val dialog = ManageCategoriesDialogFragment()
                         dialog.show(childFragmentManager, "ManageCatDialog")
-                    }
-                    3 -> {
-                        val dialog = ChangeMasterPasswordDialogFragment()
-                        dialog.show(childFragmentManager, "ChangePassDialog")
-                    }
-                    4 -> {
-                        viewModel.lockVault()
-                        findNavController().navigate(R.id.action_vaultFragment_to_loginFragment)
                     }
                 }
                 true
@@ -163,8 +158,9 @@ class VaultFragment : Fragment() {
 
                         binding.chipGroupCategories.removeAllViews()
                         categories.forEach { category ->
+                            val localizedName = category.getLocalizedName(requireContext())
                             val chip = Chip(requireContext()).apply {
-                                text = "${category.emojiText} ${category.name} (${category.itemCount})"
+                                text = "${category.emojiText} $localizedName (${category.itemCount})"
                                 isCheckable = true
                                 isChecked = category.name.equals(viewModel.selectedCategoryName.value, ignoreCase = true)
                                 chipIcon = null
@@ -175,9 +171,9 @@ class VaultFragment : Fragment() {
                             binding.chipGroupCategories.addView(chip)
                         }
 
-                        // Add "+ 分類管理" action chip
+                        // Add "+ Manage Categories" action chip
                         val manageChip = Chip(requireContext()).apply {
-                            text = "+ 分類管理"
+                            text = "+ ${getString(R.string.manage_categories)}"
                             setChipIconResource(R.drawable.ic_add)
                             setOnClickListener {
                                 val dialog = ManageCategoriesDialogFragment()

@@ -15,9 +15,11 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.kongjjj.mypasswordslocker.R
 import com.kongjjj.mypasswordslocker.data.BackupManager
 import com.kongjjj.mypasswordslocker.databinding.DialogSettingsBinding
 import com.kongjjj.mypasswordslocker.ui.viewmodel.VaultViewModel
+import com.kongjjj.mypasswordslocker.utils.LanguageManager
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -44,14 +46,14 @@ class SettingsDialogFragment : DialogFragment() {
                         val backupManager = BackupManager(requireContext())
                         val success = backupManager.exportBackup(outputStream, pendingExportPassword)
                         if (success) {
-                            Toast.makeText(requireContext(), "加密資料庫備份檔匯出成功！", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(requireContext(), getString(R.string.export_success), Toast.LENGTH_SHORT).show()
                         } else {
-                            Toast.makeText(requireContext(), "匯出失敗，請重試！", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(requireContext(), getString(R.string.export_failed), Toast.LENGTH_SHORT).show()
                         }
                     }
                 } catch (e: Exception) {
                     e.printStackTrace()
-                    Toast.makeText(requireContext(), "匯出出錯: ${e.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), getString(R.string.export_failed), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -88,6 +90,31 @@ class SettingsDialogFragment : DialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Setup Current Language Display & Selection
+        val currentLang = LanguageManager.getSelectedLanguage(requireContext())
+        val isZh = currentLang.contains("zh", ignoreCase = true)
+        binding.tvCurrentLanguage.text = if (isZh) "繁體中文" else "English"
+
+        binding.layoutLanguageItem.setOnClickListener {
+            val options = arrayOf("English", "繁體中文")
+            val currentIdx = if (isZh) 1 else 0
+
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.language)
+                .setSingleChoiceItems(options, currentIdx) { dialog, which ->
+                    val selectedTag = if (which == 1) LanguageManager.LANG_TRADITIONAL_CHINESE else LanguageManager.LANG_ENGLISH
+                    if ((which == 1) != isZh) {
+                        LanguageManager.setLanguage(requireContext(), selectedTag)
+                        dismiss()
+                        requireActivity().recreate()
+                    } else {
+                        dialog.dismiss()
+                    }
+                }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+        }
+
         // Setup Biometric Switch State
         val biometricManager = BiometricManager.from(requireContext())
         val canAuth = biometricManager.canAuthenticate(
@@ -99,11 +126,11 @@ class SettingsDialogFragment : DialogFragment() {
         binding.switchBiometric.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked && canAuth != BiometricManager.BIOMETRIC_SUCCESS) {
                 binding.switchBiometric.isChecked = false
-                Toast.makeText(requireContext(), "裝置不支援生物辨識或未註冊指紋/面容", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(R.string.biometric_not_supported), Toast.LENGTH_SHORT).show()
                 return@setOnCheckedChangeListener
             }
             viewModel.setBiometricEnabled(isChecked)
-            val msg = if (isChecked) "已開啟生物認證解鎖" else "已關閉生物認證解鎖"
+            val msg = if (isChecked) getString(R.string.biometric_enabled) else getString(R.string.biometric_disabled)
             Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show()
         }
 
@@ -136,7 +163,7 @@ class SettingsDialogFragment : DialogFragment() {
 
     private fun promptExportPasswordDialog() {
         val input = EditText(requireContext()).apply {
-            hint = "輸入備份保護密碼 (或直接確定)"
+            hint = getString(R.string.export_pass_hint)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
         }
         val container = LinearLayout(requireContext()).apply {
@@ -146,11 +173,11 @@ class SettingsDialogFragment : DialogFragment() {
         }
 
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle("匯出加密備份")
-            .setMessage("請設定備份檔的加密保護密碼（跨裝置匯入時需輸入）：")
+            .setTitle(R.string.export_backup_title)
+            .setMessage(R.string.export_backup_prompt)
             .setView(container)
-            .setNegativeButton("取消", null)
-            .setPositiveButton("確定匯出") { _, _ ->
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.confirm_export) { _, _ ->
                 val pass = input.text.toString()
                 pendingExportPassword = if (pass.isNotBlank()) pass else "MyPasswordLockerDefaultBackup"
                 val dateStr = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
@@ -162,7 +189,7 @@ class SettingsDialogFragment : DialogFragment() {
 
     private fun promptImportPasswordDialog(importUri: Uri) {
         val input = EditText(requireContext()).apply {
-            hint = "輸入備份保護密碼"
+            hint = getString(R.string.import_pass_hint)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
         }
         val container = LinearLayout(requireContext()).apply {
@@ -172,11 +199,11 @@ class SettingsDialogFragment : DialogFragment() {
         }
 
         MaterialAlertDialogBuilder(requireContext())
-            .setTitle("匯入備份還原")
-            .setMessage("請輸入匯出備份時設定的加密解密密碼：")
+            .setTitle(R.string.import_backup_title)
+            .setMessage(R.string.import_backup_prompt)
             .setView(container)
-            .setNegativeButton("取消", null)
-            .setPositiveButton("確認還原") { _, _ ->
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.confirm_import) { _, _ ->
                 val pass = input.text.toString()
                 val importPass = if (pass.isNotBlank()) pass else "MyPasswordLockerDefaultBackup"
 
@@ -189,7 +216,7 @@ class SettingsDialogFragment : DialogFragment() {
                             if (result.success) {
                                 Toast.makeText(
                                     requireContext(),
-                                    "成功跨裝置還原 ${result.categoriesImported} 個新分類與 ${result.entriesImported} 筆密碼記錄！",
+                                    getString(R.string.import_success_format, result.categoriesImported, result.entriesImported),
                                     Toast.LENGTH_LONG
                                 ).show()
                             } else {
@@ -198,7 +225,7 @@ class SettingsDialogFragment : DialogFragment() {
                         }
                     } catch (e: Exception) {
                         e.printStackTrace()
-                        Toast.makeText(requireContext(), "匯入失敗: ${e.message}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(requireContext(), getString(R.string.import_failed_format, e.message ?: ""), Toast.LENGTH_SHORT).show()
                     }
                 }
             }

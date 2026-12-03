@@ -2,6 +2,7 @@ package com.kongjjj.mypasswordslocker.data
 
 import android.content.Context
 import android.util.Base64
+import com.kongjjj.mypasswordslocker.R
 import com.kongjjj.mypasswordslocker.model.VaultItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -155,7 +156,7 @@ class BackupManager(private val context: Context) {
 
             val rootJson = JSONObject(jsonString)
             if (!rootJson.has("app") || rootJson.getString("app") != "MyPasswordLocker") {
-                return@withContext ImportResult(false, 0, 0, "無效的備份檔案格式！")
+                return@withContext ImportResult(false, 0, 0, context.getString(R.string.import_err_invalid_format))
             }
 
             val decryptedJsonString = try {
@@ -165,7 +166,7 @@ class BackupManager(private val context: Context) {
                     jsonString
                 }
             } catch (_: Exception) {
-                return@withContext ImportResult(false, 0, 0, "解密密碼錯誤或檔案已損毀！")
+                return@withContext ImportResult(false, 0, 0, context.getString(R.string.import_err_decrypt_failed))
             }
 
             val decryptedJson = JSONObject(decryptedJsonString)
@@ -265,7 +266,7 @@ class BackupManager(private val context: Context) {
 
         } catch (e: Exception) {
             e.printStackTrace()
-            return@withContext ImportResult(false, 0, 0, "匯入失敗: ${e.message}")
+            return@withContext ImportResult(false, 0, 0, context.getString(R.string.import_failed_format, e.message ?: ""))
         }
     }
 }

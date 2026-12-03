@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.DialogFragment
+import com.kongjjj.mypasswordslocker.R
 import com.kongjjj.mypasswordslocker.databinding.DialogChangeMasterPasswordBinding
 import com.kongjjj.mypasswordslocker.security.SecurityManager
 
@@ -44,26 +45,26 @@ class ChangeMasterPasswordDialogFragment : DialogFragment() {
             val confirmPass = binding.etConfirmNewPassword.text.toString()
 
             if (oldPass.isBlank()) {
-                showError("請輸入當前主密碼")
+                showError(getString(R.string.err_enter_current_pass))
                 return@setOnClickListener
             }
 
             if (newPass.length < 4) {
-                showError("新主密碼長度至少需 4 個字元")
+                showError(getString(R.string.err_new_pass_length))
                 return@setOnClickListener
             }
 
             if (newPass != confirmPass) {
-                showError("兩次輸入的新主密碼不一致！")
+                showError(getString(R.string.err_pass_mismatch))
                 return@setOnClickListener
             }
 
             val success = securityManager.changeMasterPassword(oldPass, newPass)
             if (success) {
-                Toast.makeText(requireContext(), "主密碼修復更新成功！(已重新加鹽雜湊)", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(R.string.master_pass_updated), Toast.LENGTH_SHORT).show()
                 dismiss()
             } else {
-                showError("當前主密碼驗證失敗！")
+                showError(getString(R.string.err_old_pass_incorrect))
             }
         }
 

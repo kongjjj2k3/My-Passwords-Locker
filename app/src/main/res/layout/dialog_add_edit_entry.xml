@@ -14,7 +14,7 @@
             android:id="@+id/tvDialogTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="新增密碼記錄"
+            android:text="@string/add_password"
             android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="?android:attr/textColorPrimary" />
@@ -26,7 +26,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:hint="名稱 / 服務 (例: Google, Facebook)">
+            android:hint="@string/title_or_service">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etTitle"
@@ -40,7 +40,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="選擇分類"
+            android:text="@string/select_category"
             android:textSize="12sp"
             android:textColor="?android:attr/textColorSecondary" />
 
@@ -57,7 +57,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="自訂卡片背景顏色"
+            android:text="@string/select_card_color"
             android:textSize="12sp"
             android:textColor="?android:attr/textColorSecondary" />
 
@@ -82,7 +82,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="帳號 / 電子郵件">
+            android:hint="@string/username_email">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etUsername"
@@ -105,7 +105,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:hint="密碼"
+                android:hint="@string/password"
                 app:passwordToggleEnabled="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -121,7 +121,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="52dp"
                 android:layout_marginStart="8dp"
-                android:text="產生"
+                android:text="@string/generate"
                 app:icon="@drawable/ic_generator" />
         </LinearLayout>
 
@@ -132,7 +132,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="網站或網址 (選填)">
+            android:hint="@string/website_url">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etWebsite"
@@ -148,7 +148,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="備註 / 額外資訊 (選填)">
+            android:hint="@string/notes_info">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etNotes"
@@ -172,7 +172,7 @@
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="刪除"
+                android:text="@string/delete"
                 android:textColor="#E53935"
                 android:visibility="gone" />
 
@@ -186,14 +186,14 @@
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="取消" />
+                android:text="@string/cancel" />
 
             <Button
                 android:id="@+id/btnSave"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:text="儲存" />
+                android:text="@string/save" />
         </LinearLayout>
 
     </LinearLayout>

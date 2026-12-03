@@ -34,7 +34,7 @@ class VaultAdapter(
 
         fun bind(item: VaultItem) {
             binding.tvTitle.text = item.title
-            binding.tvCategoryName.text = item.categoryName
+            binding.tvCategoryName.text = CategoryItem.getLocalizedDefaultCategoryName(binding.root.context, item.categoryName)
 
             // Bind Card Background Color
             try {

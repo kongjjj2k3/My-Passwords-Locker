@@ -10,6 +10,7 @@ import androidx.core.graphics.toColorInt
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.kongjjj.mypasswordslocker.R
 import com.kongjjj.mypasswordslocker.databinding.ItemCategoryManageBinding
 import com.kongjjj.mypasswordslocker.model.CategoryItem
 import java.util.Collections
@@ -48,7 +49,7 @@ class CategoryManageAdapter(
 
         @SuppressLint("ClickableViewAccessibility")
         fun bind(item: CategoryItem) {
-            binding.tvManageCategoryName.text = item.name
+            binding.tvManageCategoryName.text = item.getLocalizedName(binding.root.context)
 
             binding.ivManageCategoryIcon.visibility = View.GONE
             binding.tvCategoryEmoji.visibility = View.VISIBLE
@@ -66,7 +67,7 @@ class CategoryManageAdapter(
             } catch (_: Exception) {
             }
 
-            binding.tvCategoryType.text = "分類包含 ${item.itemCount} 筆記錄"
+            binding.tvCategoryType.text = binding.root.context.getString(R.string.contains_records_format, item.itemCount)
             binding.btnDeleteCategoryItem.visibility = View.VISIBLE
 
             binding.btnEditCategoryItem.setOnClickListener {

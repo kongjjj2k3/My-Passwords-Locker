@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.DialogFragment
+import com.kongjjj.mypasswordslocker.R
 import com.kongjjj.mypasswordslocker.databinding.DialogPasswordGeneratorBinding
 import com.kongjjj.mypasswordslocker.utils.ClipboardHelper
 import com.kongjjj.mypasswordslocker.utils.PasswordGenerator
@@ -41,7 +42,7 @@ class PasswordGeneratorDialogFragment : DialogFragment() {
         generateAndDisplay()
 
         binding.sliderLength.addOnChangeListener { _, value, _ ->
-            binding.tvLengthValue.text = "${value.toInt()} 位"
+            binding.tvLengthValue.text = value.toInt().toString()
             generateAndDisplay()
         }
 
@@ -56,7 +57,7 @@ class PasswordGeneratorDialogFragment : DialogFragment() {
 
         binding.btnCopyGenPassword.setOnClickListener {
             val pass = binding.tvGeneratedPassword.text.toString()
-            ClipboardHelper.copyToClipboard(requireContext(), "強密碼", pass)
+            ClipboardHelper.copyToClipboard(requireContext(), getString(R.string.password), pass)
         }
 
         binding.btnUseGenerated.setOnClickListener {
@@ -89,7 +90,7 @@ class PasswordGeneratorDialogFragment : DialogFragment() {
 
         val strength = PasswordGenerator.calculateStrength(generated)
         binding.pbGenStrength.progress = strength.scorePercent
-        binding.tvGenStrengthLabel.text = "強度: ${strength.label}"
+        binding.tvGenStrengthLabel.text = getString(R.string.password_strength) + ": " + strength.label
     }
 
     override fun onDestroyView() {
