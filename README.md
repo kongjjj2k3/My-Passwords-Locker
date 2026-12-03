@@ -1,4 +1,5 @@
-﻿﻿<div align="center">
+ **繁體中文** | [English](README_ZH.md)
+<div align="center">
 <img src="pics/logo.jpg" width="150" height="150" alt="My Passwords Locker">
 
 <h1>My Passwords Locker</h1>
