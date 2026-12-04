@@ -49,7 +49,7 @@
 - ✔️ **Encrypted Backup Export and Restore**: Export and save JSON backup files via the Android SAF picker (password fields remain strongly encrypted), making cross-device migration and recovery easy.
 
 ---
-![My-Passwords-Locker](pics/1.png)
+![My-Passwords-Locker](pics/2.jpg)
 ---
 ## 🛠️ Technical Architecture and Development Stack
 
