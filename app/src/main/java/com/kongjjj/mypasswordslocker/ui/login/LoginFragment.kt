@@ -26,7 +26,7 @@ class LoginFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         _binding = FragmentLoginBinding.inflate(inflater, container, false)
         return binding.root
@@ -72,7 +72,7 @@ class LoginFragment : Fragment() {
             val pass = text?.toString() ?: ""
             val strength = PasswordGenerator.calculateStrength(pass)
             binding.pbStrength.progress = strength.scorePercent
-            binding.tvStrengthLabel.text = strength.label
+            binding.tvStrengthLabel.text = strength.getLocalizedLabel(requireContext())
         }
 
         // Setup Master Password click
@@ -81,18 +81,18 @@ class LoginFragment : Fragment() {
             val confirm = binding.etSetupConfirmPassword.text.toString()
 
             if (password.length < 4) {
-                binding.tilSetupPassword.error = "主密碼長度至少需 4 個字元"
+                binding.tilSetupPassword.error = getString(R.string.err_new_pass_length)
                 return@setOnClickListener
             }
 
             if (password != confirm) {
-                binding.tilSetupConfirmPassword.error = "兩次輸入的主密碼不一致！"
+                binding.tilSetupConfirmPassword.error = getString(R.string.err_pass_mismatch)
                 return@setOnClickListener
             }
 
             val success = viewModel.setupMasterPassword(password)
             if (success) {
-                Toast.makeText(requireContext(), "保管庫建立成功！(已執行 BCrypt 雜湊)", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(R.string.vault_setup_success), Toast.LENGTH_SHORT).show()
                 navigateToVault()
             }
         }
@@ -101,7 +101,7 @@ class LoginFragment : Fragment() {
         binding.btnLogin.setOnClickListener {
             val password = binding.etLoginPassword.text.toString()
             if (password.isBlank()) {
-                binding.tilLoginPassword.error = "請輸入主密碼"
+                binding.tilLoginPassword.error = getString(R.string.err_enter_current_pass)
                 return@setOnClickListener
             }
 
@@ -111,31 +111,30 @@ class LoginFragment : Fragment() {
                 navigateToVault()
             } else {
                 binding.tvLoginError.visibility = View.VISIBLE
-                binding.tvLoginError.text = "BCrypt 雜湊比對失敗：主密碼不正確！"
+                binding.tvLoginError.text = getString(R.string.bcrypt_login_failed)
             }
         }
     }
 
     private fun showBiometricPrompt() {
         val executor = ContextCompat.getMainExecutor(requireContext())
-        val biometricPrompt = BiometricPrompt(this, executor,
+        val biometricPrompt = BiometricPrompt(
+            this,
+            executor,
             object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
                     super.onAuthenticationSucceeded(result)
                     viewModel.unlockWithBiometric()
-                    Toast.makeText(requireContext(), "生物認證成功解鎖", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), getString(R.string.biometric_success_unlock), Toast.LENGTH_SHORT).show()
                     navigateToVault()
                 }
-
-                override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                    super.onAuthenticationError(errorCode, errString)
-                }
-            })
+            },
+        )
 
         val promptInfo = BiometricPrompt.PromptInfo.Builder()
-            .setTitle("生物認證解鎖")
-            .setSubtitle("感應指紋或面容解鎖密碼庫")
-            .setNegativeButtonText("輸入主密碼")
+            .setTitle(getString(R.string.biometric_unlock))
+            .setSubtitle(getString(R.string.biometric_subtitle))
+            .setNegativeButtonText(getString(R.string.master_password))
             .build()
 
         biometricPrompt.authenticate(promptInfo)

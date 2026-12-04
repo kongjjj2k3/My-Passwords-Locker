@@ -11,14 +11,14 @@ data class CategoryItem(
     val colorHex: String = "#78909C",
     val isSystem: Boolean = false,
     val sortOrder: Int = 0,
-    val itemCount: Int = 0
+    val itemCount: Int = 0,
 ) : Serializable {
 
     val emojiText: String
         get() {
             if (iconName.startsWith("emoji:")) {
                 val emoji = iconName.removePrefix("emoji:")
-                return if (emoji.isNotBlank()) emoji else "📁"
+                return emoji.ifBlank { "📁" }
             }
             return when (iconName) {
                 "ic_category_all" -> "📂"
@@ -57,7 +57,7 @@ data class CategoryItem(
             iconName = "emoji:📂",
             colorHex = "#2196F3",
             isSystem = true,
-            sortOrder = -1
+            sortOrder = -1,
         )
 
         fun getLocalizedDefaultCategoryName(context: Context, rawName: String): String {
@@ -79,7 +79,7 @@ data class CategoryItem(
         val DEFAULT_EMOJIS = listOf(
             "🔑", "💬", "💳", "💼", "📧", "🛒", "🎮", "📶", "📝", "📁",
             "🌐", "🔒", "👤", "🚗", "🏠", "✈️", "🍔", "📱", "🏦", "🎓",
-            "💡", "🎁", "⭐", "❤️", "⚡", "⚙️", "🔑", "📌", "📦", "🏷️"
+            "💡", "🎁", "⭐", "❤️", "⚡", "⚙️", "🔑", "📌", "📦", "🏷️",
         )
 
         val AVAILABLE_COLORS = listOf(
@@ -96,7 +96,7 @@ data class CategoryItem(
             "#795548", // 棕色
             "#E91E63", // 粉紅
             "#009688", // 藍綠
-            "#78909C"  // 灰色
+            "#78909C", // 灰色
         )
     }
 }

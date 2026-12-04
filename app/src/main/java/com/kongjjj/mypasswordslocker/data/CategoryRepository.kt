@@ -1,6 +1,7 @@
 package com.kongjjj.mypasswordslocker.data
 
 import android.content.Context
+import androidx.core.content.edit
 import com.kongjjj.mypasswordslocker.model.CategoryItem
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -8,7 +9,7 @@ import kotlinx.coroutines.flow.map
 
 class CategoryRepository(
     private val context: Context,
-    private val categoryDao: CategoryDao
+    private val categoryDao: CategoryDao,
 ) {
 
     fun getAllCategories(): Flow<List<CategoryItem>> {
@@ -20,7 +21,7 @@ class CategoryRepository(
                     iconName = entity.iconName,
                     colorHex = entity.colorHex,
                     isSystem = entity.isSystem,
-                    sortOrder = entity.sortOrder
+                    sortOrder = entity.sortOrder,
                 )
             }
         }
@@ -43,10 +44,10 @@ class CategoryRepository(
                 CategoryEntity(id = 6L, name = "娛樂", iconName = "emoji:🎮", colorHex = "#E53935", isSystem = true, sortOrder = 5),
                 CategoryEntity(id = 7L, name = "Wi-Fi", iconName = "emoji:📶", colorHex = "#3F51B5", isSystem = true, sortOrder = 6),
                 CategoryEntity(id = 8L, name = "筆記", iconName = "emoji:📝", colorHex = "#795548", isSystem = true, sortOrder = 7),
-                CategoryEntity(id = 9L, name = "其他", iconName = "emoji:📁", colorHex = "#78909C", isSystem = true, sortOrder = 8)
+                CategoryEntity(id = 9L, name = "其他", iconName = "emoji:📁", colorHex = "#78909C", isSystem = true, sortOrder = 8),
             )
             categoryDao.insertCategories(defaultCategories)
-            prefs.edit().putBoolean("is_default_categories_initialized", true).apply()
+            prefs.edit { putBoolean("is_default_categories_initialized", true) }
         }
 
         // Deduplicate existing categories by name
@@ -74,7 +75,7 @@ class CategoryRepository(
             iconName = iconName,
             colorHex = categoryItem.colorHex,
             isSystem = categoryItem.isSystem,
-            sortOrder = categoryItem.sortOrder
+            sortOrder = categoryItem.sortOrder,
         )
         return if (entity.id == 0L) {
             categoryDao.insertCategory(entity)
@@ -92,7 +93,7 @@ class CategoryRepository(
                 iconName = item.iconName,
                 colorHex = item.colorHex,
                 isSystem = item.isSystem,
-                sortOrder = index
+                sortOrder = index,
             )
         }
         categoryDao.updateCategories(updatedEntities)

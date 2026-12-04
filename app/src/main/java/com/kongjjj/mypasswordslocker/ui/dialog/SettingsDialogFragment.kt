@@ -36,7 +36,7 @@ class SettingsDialogFragment : DialogFragment() {
     private var pendingImportUri: Uri? = null
 
     private val exportLauncher = registerForActivityResult(
-        ActivityResultContracts.CreateDocument("application/json")
+        ActivityResultContracts.CreateDocument("application/json"),
     ) { uri ->
         uri?.let { exportUri ->
             lifecycleScope.launch {
@@ -60,7 +60,7 @@ class SettingsDialogFragment : DialogFragment() {
     }
 
     private val importLauncher = registerForActivityResult(
-        ActivityResultContracts.GetContent()
+        ActivityResultContracts.GetContent(),
     ) { uri ->
         uri?.let { importUri ->
             pendingImportUri = importUri
@@ -71,7 +71,7 @@ class SettingsDialogFragment : DialogFragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         _binding = DialogSettingsBinding.inflate(inflater, container, false)
         return binding.root
@@ -82,7 +82,7 @@ class SettingsDialogFragment : DialogFragment() {
         dialog?.window?.apply {
             setLayout(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
+                ViewGroup.LayoutParams.WRAP_CONTENT,
             )
         }
     }
@@ -118,13 +118,13 @@ class SettingsDialogFragment : DialogFragment() {
         // Setup Biometric Switch State
         val biometricManager = BiometricManager.from(requireContext())
         val canAuth = biometricManager.canAuthenticate(
-            BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.BIOMETRIC_WEAK
+            BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.BIOMETRIC_WEAK,
         )
 
         binding.switchBiometric.isChecked = viewModel.isBiometricEnabled.value
 
         binding.switchBiometric.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked && canAuth != BiometricManager.BIOMETRIC_SUCCESS) {
+            if (isChecked && (canAuth != BiometricManager.BIOMETRIC_SUCCESS)) {
                 binding.switchBiometric.isChecked = false
                 Toast.makeText(requireContext(), getString(R.string.biometric_not_supported), Toast.LENGTH_SHORT).show()
                 return@setOnCheckedChangeListener
@@ -179,7 +179,7 @@ class SettingsDialogFragment : DialogFragment() {
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.confirm_export) { _, _ ->
                 val pass = input.text.toString()
-                pendingExportPassword = if (pass.isNotBlank()) pass else "MyPasswordLockerDefaultBackup"
+                pendingExportPassword = pass.ifBlank { "MyPasswordLockerDefaultBackup" }
                 val dateStr = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
                 val fileName = "PasswordVault_Backup_$dateStr.json"
                 exportLauncher.launch(fileName)
@@ -205,7 +205,7 @@ class SettingsDialogFragment : DialogFragment() {
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.confirm_import) { _, _ ->
                 val pass = input.text.toString()
-                val importPass = if (pass.isNotBlank()) pass else "MyPasswordLockerDefaultBackup"
+                val importPass = pass.ifBlank { "MyPasswordLockerDefaultBackup" }
 
                 lifecycleScope.launch {
                     try {
@@ -217,7 +217,7 @@ class SettingsDialogFragment : DialogFragment() {
                                 Toast.makeText(
                                     requireContext(),
                                     getString(R.string.import_success_format, result.categoriesImported, result.entriesImported),
-                                    Toast.LENGTH_LONG
+                                    Toast.LENGTH_LONG,
                                 ).show()
                             } else {
                                 Toast.makeText(requireContext(), result.errorMessage, Toast.LENGTH_LONG).show()

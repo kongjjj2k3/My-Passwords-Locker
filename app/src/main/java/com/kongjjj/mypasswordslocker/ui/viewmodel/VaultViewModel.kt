@@ -45,10 +45,7 @@ class VaultViewModel(application: Application) : AndroidViewModel(application) {
     val selectedCategoryName: StateFlow<String> = _selectedCategoryName.asStateFlow()
 
     private val _searchQuery = MutableStateFlow("")
-    val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
-
     private val _sortOption = MutableStateFlow(SortOption.TITLE_ASC)
-    val sortOption: StateFlow<SortOption> = _sortOption.asStateFlow()
 
     private val _filteredItems = MutableStateFlow<List<VaultItem>>(emptyList())
     val filteredItems: StateFlow<List<VaultItem>> = _filteredItems.asStateFlow()

@@ -6,19 +6,22 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.activityViewModels
 import com.kongjjj.mypasswordslocker.R
 import com.kongjjj.mypasswordslocker.databinding.DialogChangeMasterPasswordBinding
-import com.kongjjj.mypasswordslocker.security.SecurityManager
+import com.kongjjj.mypasswordslocker.ui.viewmodel.VaultViewModel
 
 class ChangeMasterPasswordDialogFragment : DialogFragment() {
 
     private var _binding: DialogChangeMasterPasswordBinding? = null
     private val binding get() = _binding!!
 
+    private val viewModel: VaultViewModel by activityViewModels()
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         _binding = DialogChangeMasterPasswordBinding.inflate(inflater, container, false)
         return binding.root
@@ -29,15 +32,13 @@ class ChangeMasterPasswordDialogFragment : DialogFragment() {
         dialog?.window?.apply {
             setLayout(
                 ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
+                ViewGroup.LayoutParams.WRAP_CONTENT,
             )
         }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        val securityManager = SecurityManager(requireContext())
 
         binding.btnSaveChange.setOnClickListener {
             val oldPass = binding.etOldPassword.text.toString()
@@ -59,7 +60,7 @@ class ChangeMasterPasswordDialogFragment : DialogFragment() {
                 return@setOnClickListener
             }
 
-            val success = securityManager.changeMasterPassword(oldPass, newPass)
+            val success = viewModel.changeMasterPassword(oldPass, newPass)
             if (success) {
                 Toast.makeText(requireContext(), getString(R.string.master_pass_updated), Toast.LENGTH_SHORT).show()
                 dismiss()

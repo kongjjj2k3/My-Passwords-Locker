@@ -31,7 +31,7 @@ class BackupManager(private val context: Context) {
         val success: Boolean,
         val categoriesImported: Int = 0,
         val entriesImported: Int = 0,
-        val errorMessage: String = ""
+        val errorMessage: String = "",
     )
 
     private object BackupCrypto {
@@ -155,8 +155,13 @@ class BackupManager(private val context: Context) {
             }
 
             val rootJson = JSONObject(jsonString)
-            if (!rootJson.has("app") || rootJson.getString("app") != "MyPasswordLocker") {
-                return@withContext ImportResult(false, 0, 0, context.getString(R.string.import_err_invalid_format))
+            if (!rootJson.has("app") || (rootJson.getString("app") != "MyPasswordLocker")) {
+                return@withContext ImportResult(
+                    success = false,
+                    categoriesImported = 0,
+                    entriesImported = 0,
+                    errorMessage = context.getString(R.string.import_err_invalid_format),
+                )
             }
 
             val decryptedJsonString = try {
@@ -166,7 +171,12 @@ class BackupManager(private val context: Context) {
                     jsonString
                 }
             } catch (_: Exception) {
-                return@withContext ImportResult(false, 0, 0, context.getString(R.string.import_err_decrypt_failed))
+                return@withContext ImportResult(
+                    success = false,
+                    categoriesImported = 0,
+                    entriesImported = 0,
+                    errorMessage = context.getString(R.string.import_err_decrypt_failed),
+                )
             }
 
             val decryptedJson = JSONObject(decryptedJsonString)
@@ -205,7 +215,7 @@ class BackupManager(private val context: Context) {
                             name = catName,
                             iconName = iconName,
                             colorHex = colorHex,
-                            isSystem = isSystem
+                            isSystem = isSystem,
                         )
                         val insertedId = categoryDao.insertCategory(newEntity)
                         val savedEntity = newEntity.copy(id = insertedId)
@@ -234,7 +244,7 @@ class BackupManager(private val context: Context) {
                             name = rawCategoryName,
                             iconName = "emoji:📁",
                             colorHex = "#78909C",
-                            isSystem = false
+                            isSystem = false,
                         )
                         val insertedId = categoryDao.insertCategory(newEntity)
                         val savedEntity = newEntity.copy(id = insertedId)
@@ -254,7 +264,7 @@ class BackupManager(private val context: Context) {
                         isFavorite = entryObj.optBoolean("isFavorite", false),
                         colorHex = entryObj.optString("colorHex", "#FFFFFF"),
                         createdAt = entryObj.optLong("createdAt", System.currentTimeMillis()),
-                        updatedAt = entryObj.optLong("updatedAt", System.currentTimeMillis())
+                        updatedAt = entryObj.optLong("updatedAt", System.currentTimeMillis()),
                     )
 
                     passwordRepository.saveVaultItem(vaultItem)
@@ -266,7 +276,12 @@ class BackupManager(private val context: Context) {
 
         } catch (e: Exception) {
             e.printStackTrace()
-            return@withContext ImportResult(false, 0, 0, context.getString(R.string.import_failed_format, e.message ?: ""))
+            return@withContext ImportResult(
+                success = false,
+                categoriesImported = 0,
+                entriesImported = 0,
+                errorMessage = context.getString(R.string.import_failed_format, e.message ?: ""),
+            )
         }
     }
 }

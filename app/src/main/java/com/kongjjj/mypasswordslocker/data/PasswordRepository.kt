@@ -17,11 +17,6 @@ class PasswordRepository(private val dao: PasswordDao) {
         }
     }
 
-    suspend fun getVaultItemById(id: Long): VaultItem? {
-        val entity = dao.getEntryById(id) ?: return null
-        return decryptEntity(entity)
-    }
-
     suspend fun saveVaultItem(item: VaultItem): Long {
         val entity = encryptItem(item)
         return if (item.id == 0L) {
@@ -36,57 +31,44 @@ class PasswordRepository(private val dao: PasswordDao) {
         dao.deleteEntryById(id)
     }
 
-    private fun decryptEntity(entity: PasswordEntity): VaultItem {
-        val username = KeystoreManager.decrypt(
-            KeystoreManager.EncryptedResult(entity.encryptedUsername, entity.usernameIv)
-        )
-        val password = KeystoreManager.decrypt(
-            KeystoreManager.EncryptedResult(entity.encryptedPassword, entity.passwordIv)
-        )
-        val website = KeystoreManager.decrypt(
-            KeystoreManager.EncryptedResult(entity.encryptedWebsite, entity.websiteIv)
-        )
-        val notes = KeystoreManager.decrypt(
-            KeystoreManager.EncryptedResult(entity.encryptedNotes, entity.notesIv)
-        )
-
-        return VaultItem(
-            id = entity.id,
-            title = entity.title,
-            categoryName = entity.categoryName,
-            username = username,
-            password = password,
-            website = website,
-            notes = notes,
-            isFavorite = entity.isFavorite,
-            colorHex = entity.colorHex,
-            createdAt = entity.createdAt,
-            updatedAt = entity.updatedAt
-        )
-    }
-
     private fun encryptItem(item: VaultItem): PasswordEntity {
-        val encUsername = KeystoreManager.encrypt(item.username)
-        val encPassword = KeystoreManager.encrypt(item.password)
-        val encWebsite = KeystoreManager.encrypt(item.website)
-        val encNotes = KeystoreManager.encrypt(item.notes)
+        val uEnc = KeystoreManager.encrypt(item.username)
+        val pEnc = KeystoreManager.encrypt(item.password)
+        val wEnc = KeystoreManager.encrypt(item.website)
+        val nEnc = KeystoreManager.encrypt(item.notes)
 
         return PasswordEntity(
             id = item.id,
             title = item.title,
             categoryName = item.categoryName,
-            encryptedUsername = encUsername.ciphertext,
-            usernameIv = encUsername.iv,
-            encryptedPassword = encPassword.ciphertext,
-            passwordIv = encPassword.iv,
-            encryptedWebsite = encWebsite.ciphertext,
-            websiteIv = encWebsite.iv,
-            encryptedNotes = encNotes.ciphertext,
-            notesIv = encNotes.iv,
+            encryptedUsername = uEnc.ciphertext,
+            usernameIv = uEnc.iv,
+            encryptedPassword = pEnc.ciphertext,
+            passwordIv = pEnc.iv,
+            encryptedWebsite = wEnc.ciphertext,
+            websiteIv = wEnc.iv,
+            encryptedNotes = nEnc.ciphertext,
+            notesIv = nEnc.iv,
             isFavorite = item.isFavorite,
             colorHex = item.colorHex,
             createdAt = item.createdAt,
-            updatedAt = System.currentTimeMillis()
+            updatedAt = item.updatedAt,
+        )
+    }
+
+    private fun decryptEntity(entity: PasswordEntity): VaultItem {
+        return VaultItem(
+            id = entity.id,
+            title = entity.title,
+            categoryName = entity.categoryName,
+            username = KeystoreManager.decrypt(KeystoreManager.EncryptedResult(entity.encryptedUsername, entity.usernameIv)),
+            password = KeystoreManager.decrypt(KeystoreManager.EncryptedResult(entity.encryptedPassword, entity.passwordIv)),
+            website = KeystoreManager.decrypt(KeystoreManager.EncryptedResult(entity.encryptedWebsite, entity.websiteIv)),
+            notes = KeystoreManager.decrypt(KeystoreManager.EncryptedResult(entity.encryptedNotes, entity.notesIv)),
+            isFavorite = entity.isFavorite,
+            colorHex = entity.colorHex,
+            createdAt = entity.createdAt,
+            updatedAt = entity.updatedAt,
         )
     }
 }

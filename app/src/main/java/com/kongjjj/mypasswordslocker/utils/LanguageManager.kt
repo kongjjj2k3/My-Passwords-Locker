@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
 import androidx.core.os.LocaleListCompat
+import java.util.Locale
 
 object LanguageManager {
 
@@ -31,9 +32,18 @@ object LanguageManager {
     fun applySavedLanguage(context: Context) {
         val savedLang = getSelectedLanguage(context)
         val currentLocales = AppCompatDelegate.getApplicationLocales()
-        if (currentLocales.isEmpty || currentLocales.toLanguageTags() != savedLang) {
+        if (currentLocales.isEmpty || (currentLocales.toLanguageTags() != savedLang)) {
             val localeList = LocaleListCompat.forLanguageTags(savedLang)
             AppCompatDelegate.setApplicationLocales(localeList)
         }
+    }
+
+    fun getLocalizedContext(context: Context): Context {
+        val savedLang = getSelectedLanguage(context)
+        val locale = if (savedLang == LANG_TRADITIONAL_CHINESE) Locale.TAIWAN else Locale.ENGLISH
+        Locale.setDefault(locale)
+        val config = context.resources.configuration
+        config.setLocale(locale)
+        return context.createConfigurationContext(config)
     }
 }

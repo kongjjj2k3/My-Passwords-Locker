@@ -26,7 +26,9 @@ class VaultAdapter(
 
     fun updateCategories(categories: List<CategoryItem>) {
         categoryMap = categories.associateBy { it.name.lowercase() }
-        notifyDataSetChanged()
+        if (itemCount > 0) {
+            notifyItemRangeChanged(0, itemCount)
+        }
     }
 
     inner class VaultViewHolder(val binding: ItemVaultEntryBinding) :

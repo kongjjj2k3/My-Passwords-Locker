@@ -18,23 +18,21 @@ import java.util.Collections
 class CategoryManageAdapter(
     private val onEditClick: (CategoryItem) -> Unit,
     private val onDeleteClick: (CategoryItem) -> Unit,
-    private val onStartDrag: (RecyclerView.ViewHolder) -> Unit
+    private val onStartDrag: (RecyclerView.ViewHolder) -> Unit,
 ) : ListAdapter<CategoryItem, CategoryManageAdapter.CategoryManageViewHolder>(DiffCallback) {
 
     private val displayList = mutableListOf<CategoryItem>()
 
     override fun submitList(list: List<CategoryItem>?) {
         displayList.clear()
-        if (list != null) {
-            displayList.addAll(list)
-        }
+        list?.let { displayList.addAll(it) }
         super.submitList(list)
     }
 
     override fun getItemCount(): Int = displayList.size
 
     fun moveItem(fromPosition: Int, toPosition: Int) {
-        if (fromPosition in displayList.indices && toPosition in displayList.indices) {
+        if ((fromPosition in displayList.indices) && (toPosition in displayList.indices)) {
             Collections.swap(displayList, fromPosition, toPosition)
             notifyItemMoved(fromPosition, toPosition)
         }
@@ -91,7 +89,7 @@ class CategoryManageAdapter(
         val binding = ItemCategoryManageBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,
-            false
+            false,
         )
         return CategoryManageViewHolder(binding)
     }

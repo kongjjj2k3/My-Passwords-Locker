@@ -18,7 +18,6 @@ import com.kongjjj.mypasswordslocker.R
 import com.kongjjj.mypasswordslocker.databinding.FragmentVaultBinding
 import com.kongjjj.mypasswordslocker.model.VaultItem
 import com.kongjjj.mypasswordslocker.ui.dialog.AddEditEntryDialogFragment
-import com.kongjjj.mypasswordslocker.ui.dialog.ChangeMasterPasswordDialogFragment
 import com.kongjjj.mypasswordslocker.ui.dialog.ManageCategoriesDialogFragment
 import com.kongjjj.mypasswordslocker.ui.dialog.PasswordGeneratorDialogFragment
 import com.kongjjj.mypasswordslocker.ui.dialog.SettingsDialogFragment
@@ -38,7 +37,7 @@ class VaultFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
-        savedInstanceState: Bundle?
+        savedInstanceState: Bundle?,
     ): View {
         _binding = FragmentVaultBinding.inflate(inflater, container, false)
         return binding.root
@@ -48,7 +47,7 @@ class VaultFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         setupRecyclerView()
-        setupSearch()
+        setupSearchAndFilter()
         setupActionButtons()
         observeViewModel()
     }
@@ -57,30 +56,29 @@ class VaultFragment : Fragment() {
         adapter = VaultAdapter(
             onItemClick = { item ->
                 val dialog = AddEditEntryDialogFragment.newInstance(item)
-                dialog.onSaveListener = { updatedItem ->
-                    viewModel.saveVaultItem(updatedItem)
+                dialog.onSaveListener = { updated ->
+                    viewModel.saveVaultItem(updated)
                 }
                 dialog.onDeleteListener = { id ->
                     viewModel.deleteVaultItem(id)
                 }
-                dialog.show(childFragmentManager, "AddEditDialog")
+                dialog.show(childFragmentManager, "EditEntryDialog")
             },
             onFavoriteClick = { item ->
                 viewModel.toggleFavorite(item)
             },
             onCopyPasswordClick = { password ->
-                ClipboardHelper.copyToClipboard(requireContext(), "密碼", password)
+                ClipboardHelper.copyToClipboard(requireContext(), getString(R.string.password), password)
             },
-            onCopyUsernameClick = { username ->
-                ClipboardHelper.copyToClipboard(requireContext(), "帳號", username)
-            }
-        )
+        ) { username ->
+            ClipboardHelper.copyToClipboard(requireContext(), getString(R.string.username_email), username)
+        }
 
         binding.rvVaultEntries.layoutManager = LinearLayoutManager(requireContext())
         binding.rvVaultEntries.adapter = adapter
     }
 
-    private fun setupSearch() {
+    private fun setupSearchAndFilter() {
         binding.etSearch.doAfterTextChanged { text ->
             viewModel.setSearchQuery(text?.toString() ?: "")
         }
@@ -89,18 +87,20 @@ class VaultFragment : Fragment() {
     private fun setupActionButtons() {
         binding.fabAdd.setOnClickListener {
             val dialog = AddEditEntryDialogFragment.newInstance(null)
-            dialog.onSaveListener = { item ->
-                viewModel.saveVaultItem(item)
+            dialog.onSaveListener = { newItem ->
+                viewModel.saveVaultItem(newItem)
             }
-            dialog.show(childFragmentManager, "AddDialog")
+            dialog.show(childFragmentManager, "AddEntryDialog")
         }
 
         binding.btnGenerator.setOnClickListener {
             val dialog = PasswordGeneratorDialogFragment()
-            dialog.onUsePasswordListener = { pass ->
-                val addDialog = AddEditEntryDialogFragment.newInstance(VaultItem(title = "", password = pass))
-                addDialog.onSaveListener = { item ->
-                    viewModel.saveVaultItem(item)
+            dialog.onUsePasswordListener = { generatedPass ->
+                val addDialog = AddEditEntryDialogFragment.newInstance(
+                    VaultItem(title = "", password = generatedPass),
+                )
+                addDialog.onSaveListener = { newItem ->
+                    viewModel.saveVaultItem(newItem)
                 }
                 addDialog.show(childFragmentManager, "AddDialog")
             }
@@ -160,7 +160,7 @@ class VaultFragment : Fragment() {
                         categories.forEach { category ->
                             val localizedName = category.getLocalizedName(requireContext())
                             val chip = Chip(requireContext()).apply {
-                                text = "${category.emojiText} $localizedName (${category.itemCount})"
+                                text = getString(R.string.chip_category_format, category.emojiText, localizedName, category.itemCount)
                                 isCheckable = true
                                 isChecked = category.name.equals(viewModel.selectedCategoryName.value, ignoreCase = true)
                                 chipIcon = null
@@ -173,7 +173,7 @@ class VaultFragment : Fragment() {
 
                         // Add "+ Manage Categories" action chip
                         val manageChip = Chip(requireContext()).apply {
-                            text = "+ ${getString(R.string.manage_categories)}"
+                            text = getString(R.string.chip_manage_categories, getString(R.string.manage_categories))
                             setChipIconResource(R.drawable.ic_add)
                             setOnClickListener {
                                 val dialog = ManageCategoriesDialogFragment()

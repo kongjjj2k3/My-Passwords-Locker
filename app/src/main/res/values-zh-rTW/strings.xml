@@ -120,6 +120,17 @@
     <string name="bcrypt_login_failed">BCrypt 雜湊比對失敗：主密碼不正確！</string>
     <string name="biometric_success_unlock">生物認證成功解鎖</string>
 
+    <!-- Chip Formats -->
+    <string name="chip_category_format">%1$s %2$s (%3$d)</string>
+    <string name="chip_manage_categories">+ %1$s</string>
+
+    <!-- Password Strength Labels -->
+    <string name="strength_weak">弱</string>
+    <string name="strength_medium">中等</string>
+    <string name="strength_strong">強</string>
+    <string name="strength_very_strong">非常強</string>
+    <string name="strength_format">%1$s: %2$s</string>
+
     <!-- Backup Export & Import -->
     <string name="export_backup_title">匯出加密備份</string>
     <string name="export_backup_prompt">請設定備份檔的加密保護密碼（跨裝置匯入時需輸入）：</string>

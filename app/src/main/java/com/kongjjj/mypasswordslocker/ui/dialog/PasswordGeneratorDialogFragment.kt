@@ -90,7 +90,11 @@ class PasswordGeneratorDialogFragment : DialogFragment() {
 
         val strength = PasswordGenerator.calculateStrength(generated)
         binding.pbGenStrength.progress = strength.scorePercent
-        binding.tvGenStrengthLabel.text = getString(R.string.password_strength) + ": " + strength.label
+        binding.tvGenStrengthLabel.text = getString(
+            R.string.strength_format,
+            getString(R.string.password_strength),
+            strength.getLocalizedLabel(requireContext())
+        )
     }
 
     override fun onDestroyView() {
