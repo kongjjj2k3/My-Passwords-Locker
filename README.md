@@ -1,4 +1,4 @@
-**English** | [繁體中文](README.md)
+**English** | [繁體中文](README_ZHTW.md)
 <div align="center">
 <img src="pics/logo.jpg" width="150" height="150" alt="My Passwords Locker">
 
