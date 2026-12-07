@@ -2,7 +2,7 @@
 <div align="center">
 <img src="pics/logo.jpg" width="150" height="150" alt="My Passwords Locker">
 
-<h1>My Passwords Locker</h1>
+<h1>𝗠𝘆 𝗣𝗮𝘀𝘀𝘄𝗼𝗿𝗱𝘀 𝗟𝗼𝗰𝗸𝗲𝗿</h1>
 
 *一個極致安全、簡潔美觀、完全離線的 Android 中文密碼保管庫程式。*
 <br><br>
