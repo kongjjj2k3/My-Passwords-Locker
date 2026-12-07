@@ -2,7 +2,7 @@
 <div align="center">
 <img src="pics/logo.jpg" width="150" height="150" alt="My Passwords Locker">
 
-<h1>My Passwords Locker</h1>
+<h1>𝗠𝘆 𝗣𝗮𝘀𝘀𝘄𝗼𝗿𝗱𝘀 𝗟𝗼𝗰𝗸𝗲𝗿</h1>
 
 *An extremely secure, clean, and beautiful fully offline password vault app for Android.*
 <br><br>
